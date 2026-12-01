@@ -1,0 +1,19 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Future backend
+bin/
+tmp/
+*.exe
