@@ -1,7 +1,6 @@
-
 @font-face {
-    font-family: "IBM Plex Mono";
-    src: url("../fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2") format("woff2");
+    font-family: 'IBM Plex Mono';
+    src: url('../fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2') format('woff2');
     font-display: swap;
 }
 
@@ -25,10 +24,14 @@ body {
     flex-direction: column;
     background: var(--bg);
     color: var(--fg);
-    font: 1rem/1.6 "IBM Plex Mono", monospace;
+    font:
+        1rem/1.6 'IBM Plex Mono',
+        monospace;
 }
 
-p, small {
+p,
+small,
+figcaption {
     color: var(--muted);
 }
 
@@ -41,7 +44,7 @@ a:hover {
     text-decoration: underline;
 }
 
-a:focus-visible {
+:is(a, input, select, button, summary):focus-visible {
     outline: 2px solid;
     outline-offset: 4px;
 }
@@ -104,4 +107,69 @@ section {
 
 section p {
     margin: 0;
+}
+
+/* Life in Weeks uses the shared typography, spacing and colours above. */
+.life-tool {
+    display: block;
+    max-width: 64rem;
+    text-align: left;
+}
+
+.life-tool .workspace {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: 1.5rem;
+}
+
+.life-tool form {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.life-tool :is(input, select, button) {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0;
+    background: var(--bg);
+    color: inherit;
+    font: inherit;
+}
+
+.life-tool input[type='date'] {
+    appearance: none;
+}
+
+.life-tool button {
+    background: var(--fg);
+    color: var(--bg);
+    cursor: pointer;
+}
+
+.life-tool button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.life-tool :is(form + p, section p + p, details, figcaption) {
+    margin-top: 0.75rem;
+}
+
+.life-tool summary {
+    min-height: 2.75rem;
+    padding: 0.5rem 0;
+    cursor: pointer;
+}
+
+.life-tool figure {
+    margin: 0;
+}
+
+.life-tool svg {
+    display: block;
+    width: 100%;
+    height: auto;
 }

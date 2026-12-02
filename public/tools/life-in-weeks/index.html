@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Make time visible. Create your personal life in weeks calendar. Generated locally on your device.">
+    <meta name="theme-color" content="#111310">
+    <meta name="referrer" content="no-referrer">
+    <title>Life in Weeks — BareAxiom</title>
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <script type="module" src="/assets/js/life-in-weeks.js"></script>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header>
+        <a href="/">BareAxiom</a>
+        <small>Life in Weeks</small>
+    </header>
+
+    <main id="main" class="life-tool" tabindex="-1">
+        <div>
+            <h1>Life in Weeks</h1>
+            <p>Make time visible.</p>
+            <p>One square. One week. An 80-year perspective on life — not a prediction.</p>
+        </div>
+
+        <div class="workspace">
+            <section aria-labelledby="settings-title">
+                <h2 id="settings-title">Your calendar</h2>
+
+                <form id="settings" autocomplete="off">
+                    <label for="birth">Date of birth</label>
+                    <input id="birth" type="date" required
+                           min="0001-01-01" max="9999-12-31"
+                           aria-describedby="date-note">
+                    <small id="date-note">Processed locally. Not saved by this tool.</small>
+
+                    <label for="paper">Paper · portrait</label>
+                    <select id="paper">
+                        <option value="A4">A4 · 210 × 297 mm</option>
+                        <option value="A5">A5 · 148 × 210 mm</option>
+                    </select>
+
+                    <p id="status" role="status">Enter your date of birth.</p>
+                    <button id="download" type="submit" disabled>Download PDF</button>
+                </form>
+
+                <p><small>Generated locally. Calendar settings and PDF content are not uploaded.</small></p>
+
+                <noscript>
+                    <p>Enable JavaScript to generate your PDF.</p>
+                </noscript>
+            </section>
+
+            <section aria-labelledby="sample-title">
+                <h2 id="sample-title">A closer look</h2>
+
+                <figure>
+                    <svg viewBox="0 0 360 270" role="img"
+                         aria-labelledby="sample-description">
+                        <title id="sample-description">Calendar fragment showing completed and remaining weeks, with gaps between decades.</title>
+
+                        <defs>
+                            <pattern id="filled-weeks" width="20" height="24"
+                                     patternUnits="userSpaceOnUse">
+                                <rect x=".5" y=".5" width="14" height="14" fill="#111"/>
+                            </pattern>
+                            <pattern id="empty-weeks" width="20" height="24"
+                                     patternUnits="userSpaceOnUse">
+                                <rect x="1" y="1" width="13" height="13"
+                                      fill="none" stroke="#111"/>
+                            </pattern>
+                        </defs>
+
+                        <rect width="360" height="270" fill="#fff"/>
+
+                        <g fill="#111" font-family="Courier, monospace" font-size="11">
+                            <text x="28" y="34" font-size="17">LIFE IN WEEKS</text>
+                            <text x="28" y="55">Make time visible.</text>
+                            <text x="28" y="100">28</text>
+                            <text x="28" y="124">29</text>
+                            <text x="28" y="166">30</text>
+                            <text x="28" y="190">31</text>
+                            <text x="28" y="214">32</text>
+                            <text x="28" y="246">bareaxiom.</text>
+                        </g>
+
+                        <g shape-rendering="crispEdges">
+                            <g transform="translate(64 88)">
+                                <rect width="240" height="48" fill="url(#filled-weeks)"/>
+                            </g>
+                            <g transform="translate(64 154)">
+                                <rect width="80" height="24" fill="url(#filled-weeks)"/>
+                                <rect x="80" width="160" height="24" fill="url(#empty-weeks)"/>
+                                <rect y="24" width="240" height="48" fill="url(#empty-weeks)"/>
+                            </g>
+                        </g>
+                    </svg>
+
+                    <figcaption>
+                        <small>Illustrative detail. One-page vector PDF. Print at 100% scale.</small>
+                    </figcaption>
+                </figure>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
