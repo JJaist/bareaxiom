@@ -1,59 +1,49 @@
 
-/* Fonts: self-hosted, with a system fallback while loading. */
 @font-face {
     font-family: "IBM Plex Mono";
     src: url("../fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2") format("woff2");
-    font-style: normal;
-    font-weight: 400;
     font-display: swap;
 }
 
-/* Theme: shared design tokens. */
 :root {
     color-scheme: dark;
     --bg: #111310;
     --fg: #e5e6de;
     --muted: #969e90;
     --line: #30362e;
-    --link-hover: #fff;
 }
 
-/* Base: document defaults and shared typography. */
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
     background: var(--bg);
     color: var(--fg);
     font: 1rem/1.6 "IBM Plex Mono", monospace;
 }
 
-p,
-small {
+p, small {
     color: var(--muted);
 }
 
-small {
-    font-size: 0.8125rem;
-}
-
 a {
-    color: var(--fg);
+    color: inherit;
     text-decoration: none;
-    transition: color 150ms;
 }
 
 a:hover {
-    color: var(--link-hover);
     text-decoration: underline;
 }
 
 a:focus-visible {
-    outline: 2px solid var(--fg);
+    outline: 2px solid;
     outline-offset: 4px;
-    text-decoration: underline;
 }
 
 .skip-link {
@@ -61,125 +51,57 @@ a:focus-visible {
     top: 0.5rem;
     left: 0.5rem;
     z-index: 1;
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    max-width: calc(100% - 1rem);
-    padding: 0.5rem 1rem;
+    padding: 0.75rem;
     background: var(--bg);
-    border: 1px solid var(--fg);
-    transform: translateY(-200%);
+    transform: translateY(calc(-100% - 1rem));
 }
 
 .skip-link:focus {
-    transform: translateY(0);
+    transform: none;
 }
 
-/* Layout: page shell and shared header/footer geometry. */
-.page {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-}
-
-.site-header,
-.site-footer {
+header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
     padding: 1rem clamp(1rem, 4vw, 2rem);
-}
-
-.site-header {
     border-bottom: 1px solid var(--line);
 }
 
-.site-header__brand {
+header a {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
 }
 
-.site-footer {
-    border-top: 1px solid var(--line);
-}
-
-/* Home: styles scoped to the landing page. */
-.home {
+main {
     flex: 1;
     display: grid;
-    grid-template-columns: minmax(0, 40rem);
     place-content: center;
     text-align: center;
+    width: 100%;
+    max-width: 40rem;
+    margin: auto;
     padding: 2rem 1rem;
 }
 
-.home__art {
-    color: var(--muted);
-    font-family: inherit;
-    font-size: 1.125rem;
-    line-height: 1.2;
-    user-select: none;
-}
-
-.home__title {
+h1 {
+    margin: 0;
     font-size: clamp(1.75rem, 1rem + 4vw, 3.5rem);
     font-weight: normal;
     letter-spacing: -0.06em;
-    margin: 1.5rem 0 0;
 }
 
-.home__nav {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin-top: 1.5rem;
-}
-
-.home__nav a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 2.75rem;
-    min-width: 2.75rem;
-    padding: 0.25rem;
-}
-
-.home__sections {
-    display: grid;
-    gap: 1.5rem;
-    width: 100%;
-    max-width: 34rem;
-    margin: 1.5rem auto 0;
-}
-
-/* Components: visible sections support native fragment navigation. */
-.content-section {
-    scroll-margin-block-start: 1.5rem;
-}
-
-.content-section__title {
+h2 {
     margin: 0 0 0.5rem;
     font-size: 1.125rem;
     font-weight: normal;
 }
 
-.content-section p {
+section {
+    margin-top: 1.5rem;
+}
+
+section p {
     margin: 0;
 }
-
-.content-section:target .content-section__title {
-    text-decoration: underline;
-    text-underline-offset: 0.25em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    a {
-        transition: none;
-    }
-}
-
