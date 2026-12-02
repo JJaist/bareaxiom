@@ -23,4 +23,4 @@ node_modules/
 .wrangler/
 .dev.vars
 .dev.vars.*
-npm-debug.log*
+
