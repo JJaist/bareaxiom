@@ -17,3 +17,10 @@ Desktop.ini
 bin/
 tmp/
 *.exe
+
+# Local development tools (never part of the published site)
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+npm-debug.log*
