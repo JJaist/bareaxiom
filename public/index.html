@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <meta name="description" content="Simple tools. Less noise. More life.">
-    <meta name="theme-color" content="#F6F2E9">
+    <meta name="theme-color" content="#FFFFFF">
 
     <title>BA — Less, but better</title>
 
@@ -16,26 +16,52 @@
           as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/assets/css/style.css">
 </head>
-<body>
+<body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <header>
+    <header class="home-header site-grid">
         <a href="/">BareAxiom</a>
+        <p class="home-tagline">More life</p>
     </header>
 
-    <main id="main" tabindex="-1">
-        <h1>Цифровая осознанность</h1>
-        <p>More life</p>
-
-        <section>
-            <h2>О проекте</h2>
-            <p>Простые инструменты</p>
+    <main id="main" class="home-main" tabindex="-1">
+        <section class="home-info site-grid" aria-label="Information">
+            <article>
+                <h2>Heading One</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
+            </article>
+            <article>
+                <h2>Heading Two</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Fu</p>
+            </article>
+            <article>
+                <h2>Heading Three</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam nec ante. </p>
+            </article>
+            <article>
+                <h2>Heading Four</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur tortor.</p>
+            </article>
+            <article>
+                <h2>Heading Five</h2>
+                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. </p>
+            </article>
         </section>
 
-        <section>
-            <h2>Tools</h2>
-            <p><a href="/tools/life-in-weeks/"> Жизнь в неделях — календарь твоего пути</a></p>
-        </section>
+        <div class="home-content">
+            <section class="home-row site-grid" aria-label="Project">
+                <h1>Цифровая осознанность</h1>
+            </section>
+            <section class="home-row site-grid">
+                <h2>О проекте</h2>
+                <p>Простые инструменты</p>
+            </section>
+
+            <section class="home-row site-grid">
+                <h2>Tools</h2>
+                <p><a href="/tools/life-in-weeks/"> Жизнь в неделях — календарь твоего пути</a></p>
+            </section>
+        </div>
 
     </main>
 </body>
