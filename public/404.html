@@ -3,31 +3,33 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; connect-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex">
     <meta name="theme-color" content="#F6F2E9">
 
+    <base href="/">
+
     <title>404 — BareAxiom</title>
 
     <link rel="preload"
-          href="/assets/fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2"
+          href="assets/fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2"
           as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header>
-        <a href="/">bareaxiom.</a>
+        <a href="./">bareaxiom.</a>
         <small>404</small>
     </header>
 
     <main id="main" tabindex="-1">
         <h1>Nothing here.</h1>
         <p>Page not found.</p>
-        <a href="/">[ back home ]</a>
+        <a href="./">[ back home ]</a>
     </main>
 </body>
 </html>

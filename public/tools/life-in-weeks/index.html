@@ -9,14 +9,14 @@
     <meta name="theme-color" content="#F6F2E9">
     <meta name="referrer" content="no-referrer">
     <title>Life in Weeks — BareAxiom</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
-    <script type="module" src="/assets/js/life-in-weeks.js"></script>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <script type="module" src="../../assets/js/life-in-weeks.js"></script>
 </head>
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header>
-        <a href="/">BareAxiom</a>
+        <a href="../../">BareAxiom</a>
         <small>Life in Weeks</small>
     </header>
 
@@ -27,7 +27,7 @@
             <p>One square. One week. An 80-year perspective on life — not a prediction.</p>
         </div>
 
-        <div class="workspace">
+        <div class="workspace layout-grid">
             <section aria-labelledby="settings-title">
                 <h2 id="settings-title">Your calendar</h2>
 
@@ -69,18 +69,6 @@
                          aria-labelledby="sample-description">
                         <title id="sample-description">Calendar fragment showing completed and remaining weeks, with gaps between decades.</title>
 
-                        <defs>
-                            <pattern id="filled-weeks" width="20" height="24"
-                                     patternUnits="userSpaceOnUse">
-                                <rect x="1.5" y="1.5" width="13" height="13" rx="2"
-                                      fill="none" stroke="var(--accent)" stroke-width="1"/>
-                            </pattern>
-                            <pattern id="empty-weeks" width="20" height="24"
-                                     patternUnits="userSpaceOnUse">
-                                <rect x="1.5" y="1.5" width="13" height="13" rx="2"
-                                      fill="none" stroke="var(--line)" stroke-width="1"/>
-                            </pattern>
-                        </defs>
 
                         <g fill="var(--fg)" font-family="Courier, monospace" font-size="11">
                             <text x="28" y="34" font-size="17">LIFE IN WEEKS</text>
@@ -93,14 +81,70 @@
                             <text x="28" y="246">bareaxiom.</text>
                         </g>
 
-                        <g>
+                        <g aria-hidden="true">
                             <g transform="translate(64 88)">
-                                <rect width="240" height="48" fill="url(#filled-weeks)"/>
+                                <rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="21.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="41.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="61.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="81.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="101.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="121.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="141.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="161.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="181.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="201.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="221.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="1.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="21.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="41.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="61.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="81.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="101.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="121.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="141.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="161.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="181.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="201.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="221.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
                             </g>
                             <g transform="translate(64 154)">
-                                <rect width="80" height="24" fill="url(#filled-weeks)"/>
-                                <rect x="80" width="160" height="24" fill="url(#empty-weeks)"/>
-                                <rect y="24" width="240" height="48" fill="url(#empty-weeks)"/>
+                                <rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="21.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="41.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="61.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1" class="week-square"/>
+                                <rect x="81.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="101.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="121.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="141.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="161.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="181.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="201.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="221.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="1.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="21.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="41.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="61.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="81.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="101.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="121.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="141.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="161.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="181.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="201.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="221.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="1.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="21.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="41.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="61.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="81.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="101.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="121.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="141.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="161.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="181.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="201.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
+                                <rect x="221.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1" class="week-square"/>
                             </g>
                         </g>
                     </svg>
