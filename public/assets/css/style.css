@@ -57,7 +57,7 @@ a:hover {
     text-decoration: underline;
 }
 
-:is(a, input, select, button, summary):focus-visible {
+:is(a, input, select, button):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
 }
@@ -142,7 +142,7 @@ section p {
     gap: 0.75rem;
 }
 
-.life-tool :is(input, select, button) {
+.life-tool :is(input, select) {
     width: 100%;
     min-width: 0;
     min-height: var(--control-height);
@@ -159,9 +159,33 @@ section p {
 }
 
 .life-tool button {
-    background: var(--accent);
-    color: var(--bg);
+    display: grid;
+    gap: 0.125rem;
+    width: 100%;
+    min-width: 0;
+    padding: 0.5rem 0.125rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
     cursor: pointer;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.2s;
+}
+
+.life-tool button:is(:hover, :focus-visible):not(:disabled) {
+    background: color-mix(in srgb, var(--accent) 4%, transparent);
+}
+
+.life-tool .download-title {
+    font-size: 0.875rem;
+}
+
+.life-tool .download-description {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.4;
 }
 
 .life-tool button:disabled {
@@ -169,14 +193,8 @@ section p {
     cursor: default;
 }
 
-.life-tool :is(form + p, section p + p, details, figcaption) {
+.life-tool :is(form + p, figcaption) {
     margin-top: 0.75rem;
-}
-
-.life-tool summary {
-    min-height: var(--control-height);
-    padding: 0.5rem 0;
-    cursor: pointer;
 }
 
 .life-tool figure {
@@ -216,7 +234,7 @@ body.home-page {
     align-items: start;
 }
 
-.home-page :is(h1, h2, h3) {
+.home-page :is(h1, h2) {
     margin: 0;
     font: inherit;
     line-height: inherit;
@@ -228,7 +246,6 @@ body.home-page {
     align-content: start;
     justify-content: initial;
     align-items: start;
-    width: 100%;
     min-height: 270px;
     margin-top: 4px;
     padding: 11px 0 45px;
@@ -266,15 +283,19 @@ body.home-page {
 
 .home-page .home-info,
 .home-page .home-row {
-    color: var(--muted);
     border-top: 1px solid var(--line);
     margin-top: 4px;
     padding: 11px 0 60px;
 }
 
+.home-info {
+    direction: rtl;
+}
+
 .home-info article {
     min-width: 0;
     overflow-wrap: anywhere;
+    direction: ltr;
 }
 
 .home-page :is(.home-info h2, .home-row h1, .home-row h2) {
@@ -282,9 +303,7 @@ body.home-page {
 }
 
 .home-content {
-    width: 100%;
     padding-top: 64px;
-    text-align: left;
 }
 
 .home-row h1,

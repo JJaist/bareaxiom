@@ -45,7 +45,13 @@
                     </select>
 
                     <p id="status" role="status">Enter your date of birth.</p>
-                    <button id="download" type="submit" disabled>Download PDF</button>
+                    <button id="download" type="submit" aria-labelledby="download-label"
+                            aria-describedby="download-description" disabled>
+                        <span id="download-label" class="download-title">Download PDF</span>
+                        <span id="download-description" class="download-description">
+                            Generate a print-ready calendar locally on your device.
+                        </span>
+                    </button>
                 </form>
 
                 <p><small>Generated locally. Calendar settings and PDF content are not uploaded.</small></p>
