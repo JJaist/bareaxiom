@@ -1,0 +1,14 @@
+{
+    "name": "bareaxiom",
+    "version": "1.0.0",
+    "description": "Simple digital tools for a quieter life.",
+    "private": true,
+    "type": "module",
+    "dependencies": {
+        "jspdf": "^4.2.1"
+    },
+    "packageManager": "pnpm@12.28.0",
+    "scripts": {
+        "build": "node scripts/prepare-assets.mjs"
+    }
+}

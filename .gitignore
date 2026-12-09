@@ -21,3 +21,11 @@ tmp/
 # Local development tools (never part of the published site)
 node_modules/
 
+# Logs
+*.log
+
+.pnpm-store/
+pnpm-debug.log*
+
+# Library assets copied from node_modules during deployment
+public/assets/vendor/

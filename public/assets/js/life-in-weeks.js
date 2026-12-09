@@ -1,165 +1,222 @@
-// UTC day numbers avoid daylight-saving shifts; today is the local date.
-const MILLISECONDS_PER_DAY = 86400000;
-const HORIZON_YEARS = 80;
-const POINTS_PER_MM = 72 / 25.4;
 
-// Geometry is rounded to 0.001 mm; the page-size transform retains full precision.
-const roundMillimeters = (value) => Number(value.toFixed(3));
+const YEARS = 80;
+const WEEKS = 52;
+const TOTAL = YEARS * WEEKS;
+const WEEK_MS = 604_800_000;
 
-function getDayNumber(year, month, day) {
-    const date = new Date(0);
-    date.setUTCFullYear(year, month - 1, day);
-    return date.getTime() / MILLISECONDS_PER_DAY;
-}
+/* 01. Calendar */
 
-function getAnniversaryDay(birth, age) {
-    const year = birth.year + age;
-    const isLeapYear = year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
-    return getDayNumber(
-        year,
-        birth.month,
-        birth.month === 2 && birth.day === 29 && !isLeapYear ? 28 : birth.day
+function calculateCalendar(timestamp) {
+    const now = new Date();
+    const today = Date.UTC(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate()
     );
-}
 
-function calculateCalendar(timestamp, today) {
-    const date = new Date(timestamp);
-    const birth = {
-        year: date.getUTCFullYear(),
-        month: date.getUTCMonth() + 1,
-        day: date.getUTCDate(),
-        dayNumber: timestamp / MILLISECONDS_PER_DAY,
+    const elapsed = today - timestamp;
+
+    if (!Number.isFinite(elapsed) || elapsed < 0) {
+        throw new Error('Invalid date of birth.');
+    }
+
+    const lived = Math.floor(elapsed / WEEK_MS);
+    const complete = Math.min(lived, TOTAL);
+
+    return {
+        lived,
+        complete,
+        remaining: TOTAL - complete,
+        percent: complete / TOTAL * 100,
     };
-    const elapsed = today - birth.dayNumber;
-    if (elapsed < 0) {
-        throw new Error('Date of birth cannot be in the future.');
-    }
-    const days = getAnniversaryDay(birth, HORIZON_YEARS) - birth.dayNumber;
-    const weeks = Array.from({ length: HORIZON_YEARS + 1 }, (_, age) =>
-        Math.ceil((getAnniversaryDay(birth, age) - birth.dayNumber) / 7)
-    );
-    const total = weeks[HORIZON_YEARS];
-    const lived = Math.floor(elapsed / 7);
-    // The last partial week is complete once the selected horizon has passed.
-    const complete = elapsed >= days ? total : lived;
-    return { total, lived, complete, weeks, percent: Math.min(100, (elapsed / days) * 100) };
 }
 
-// PDF geometry in millimetres; future seals can be added here.
-function createLayout(model, paper) {
-    const [width, height] = paper === 'A5' ? [148, 210] : [210, 297];
-    // Text entries: [x, y, font size, content]. All dimensions are millimetres.
-    const texts = [];
-    // Separate paths for unfilled and filled squares keep the PDF compact.
-    const squares = [[], []];
-    const text = (x, y, size, value) => texts.push([x, roundMillimeters(y), size, value]);
-    text(10, 17, 4.6, 'LIFE IN WEEKS');
-    text(10, 23, 2.7, 'Make time visible.');
+/* 02. PDF */
+
+async function createPdf(model, paper) {
+    // Load dependencies
+
+    const [, fontResponse] = await Promise.all([
+        import('../vendor/jspdf.umd.min.js'),
+        fetch(new URL(
+            '../fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.ttf',
+            import.meta.url
+        )),
+    ]);
+
+    if (!fontResponse.ok) {
+        throw new Error('Unable to load PDF font.');
+    }
+
+    const fontBlob = await fontResponse.blob();
+
+    const font = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => resolve(reader.result.split(',')[1]);
+        reader.onerror = () => reject(reader.error);
+
+        reader.readAsDataURL(fontBlob);
+    });
+
+    // Document
+
+    const pdf = new globalThis.jspdf.jsPDF({
+        format: paper.toLowerCase(),
+        compress: true,
+        putOnlyUsedFonts: true,
+        floatPrecision: 3,
+    });
+
+    pdf.addFileToVFS('IBMPlexMono.ttf', font);
+    pdf.addFont('IBMPlexMono.ttf', 'IBMPlexMono', 'normal');
+
+    pdf.setFont('IBMPlexMono', 'normal')
+        .setLineWidth(0.08);
+
+    const width = pdf.internal.pageSize.getWidth();
+    const height = pdf.internal.pageSize.getHeight();
+
+    const text = (x, y, size, value, options) =>
+        pdf.setFontSize(size)
+            .text(value, x, y, options);
+
+    // Header
+
+    text(10, 17, 13, 'LIFE IN WEEKS');
+    text(10, 23, 7.5, 'Make time visible.');
+    text(10, 29, 6,
+        `${YEARS}-year horizon / ${TOTAL} weeks / one circle = one week`
+    );
+
+    // Geometry
+
+    const gap = 0.8;
+
+    const dx = (width - 27) / WEEKS;
+    const dy = (height - 74) /
+        (YEARS + Math.floor((YEARS - 1) / 10) * gap);
+
+    const radius = Math.min(dx, dy) * 0.365;
+    const step = paper === 'A5' ? 5 : 1;
+
+    const columns = Array.from(
+        { length: WEEKS },
+        (_, week) => 17 + (week + 0.5) * dx
+    );
+
+    const rows = Array.from(
+        { length: YEARS },
+        (_, year) => 36 + radius +
+            (year + Math.floor(year / 10) * gap) * dy
+    );
+
+    // Age labels
+
+    pdf.setFontSize(5.5);
+
+    for (let year = 0; year < YEARS; year += step) {
+        pdf.text(String(year), 10, rows[year] + radius);
+    }
+
+    // Weeks
+
+    function drawWeeks(start, end, style) {
+        for (let i = start; i < end; i++) {
+            pdf.circle(
+                columns[i % WEEKS],
+                rows[Math.floor(i / WEEKS)],
+                radius,
+                i === end - 1 ? style : null
+            );
+        }
+    }
+
+    drawWeeks(0, model.complete, 'FD');
+    drawWeeks(model.complete, TOTAL, 'S');
+
+    // Statistics
+
+    pdf.setLineWidth(0.15)
+        .line(10, height - 32, width - 10, height - 32)
+        .setFontSize(6.4)
+        .text([
+            `Weeks lived: ${model.lived}`,
+            `Weeks remaining: ${model.remaining}`,
+            `Time elapsed: ${model.percent.toFixed(1)}%`,
+        ], 10, height - 27, {
+            lineHeightFactor: 1.77,
+        });
+
+    // Footer
+
+    text(10, height - 7, 7, 'bareaxiom');
+
     text(
-        10,
-        29,
-        2.1,
-        `${HORIZON_YEARS}-year horizon / ${model.total} weeks / one square = one week`
+        width - 10,
+        height - 7,
+        5.5,
+        'A perspective, not a prediction.',
+        { align: 'right' }
     );
 
-    // Reserve room for headings and statistics, with a gap between decades.
-    const rowSpacing = (height - 74) / (HORIZON_YEARS + 7 * 0.8);
-    const columnSpacing = (width - 27) / 53;
-    const size = roundMillimeters(Math.min(columnSpacing, rowSpacing) * 0.73);
-    const gridLeft = 17 + (columnSpacing - size) / 2;
-    const columnPositions = Array.from({ length: 53 }, (_, column) =>
-        roundMillimeters(gridLeft + column * columnSpacing)
-    );
-    for (let age = 0; age < HORIZON_YEARS; age++) {
-        const y = roundMillimeters(36 + (age + Math.floor(age / 10) * 0.8) * rowSpacing);
-        if (paper !== 'A5' || age % 5 === 0) {
-            text(10, y + size, 2, String(age));
-        }
-        for (let week = model.weeks[age]; week < model.weeks[age + 1]; week++) {
-            squares[Number(week < model.complete)].push([
-                columnPositions[week - model.weeks[age]],
-                y,
-            ]);
-        }
-    }
-    const statistics = [
-        `Weeks lived: ${model.lived}`,
-        `Weeks remaining within selected horizon: ${model.total - model.complete}`,
-        `Time elapsed: ${model.percent.toFixed(1)}%`,
-    ];
-    statistics.forEach((value, index) => text(10, height - 27 + index * 4, 2.25, value));
-    text(10, height - 7, 2.4, 'bareaxiom');
-    text(width - 50, height - 7, 1.9, 'A perspective, not a prediction.');
-    return { width, height, texts, squares, size };
+    // Metadata
+
+    pdf.setProperties({
+        title: 'Life in Weeks',
+        subject: 'Personal lifetime calendar',
+        author: 'BareAxiom',
+        creator: 'BareAxiom',
+    });
+
+    pdf.setLanguage('en-US');
+
+    return pdf;
 }
 
-// A single transform maps millimetres and top-down coordinates into PDF.
-// Text reverses the vertical reflection. All PDF strings are ASCII, so lengths
-// are byte offsets. Courier is standard and needs no embedded font.
-function createPdf({ width, height, texts, squares, size }) {
-    let stream = `${POINTS_PER_MM} 0 0 -${POINTS_PER_MM} 0 ${height * POINTS_PER_MM} cm 0.0667 g 0.0667 G 0.08 w\n`;
-    squares.forEach((points, filled) => {
-        if (points.length) {
-            stream +=
-                points.map(([x, y]) => `${x} ${y} ${size} ${size} re`).join('\n') +
-                (filled ? '\nB\n' : '\nS\n');
-        }
-    });
-    stream += `0.15 w 10 ${height - 32} m ${width - 10} ${height - 32} l S\n`;
-    for (const [x, y, size, value] of texts) {
-        const escapedText = value.replace(/([\\()])/g, '\\$1');
-        stream += `BT /F1 ${size} Tf 1 0 0 -1 ${x} ${y} Tm (${escapedText}) Tj ET\n`;
-    }
-    const objects = [
-        '<< /Type /Catalog /Pages 2 0 R >>',
-        '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
-        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width * POINTS_PER_MM} ${height * POINTS_PER_MM}] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>`,
-        '<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>',
-        `<< /Length ${stream.length} >>\nstream\n${stream}endstream`,
-    ];
-    let output = '%PDF-1.4\n';
-    const offsets = [0];
-    objects.forEach((object, i) => {
-        offsets.push(output.length);
-        output += `${i + 1} 0 obj\n${object}\nendobj\n`;
-    });
-    const xrefOffset = output.length;
-    output += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-    output += offsets
-        .slice(1)
-        .map((offset) => `${String(offset).padStart(10, '0')} 00000 n \n`)
-        .join('');
-    output += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
-    return new Blob([output], { type: 'application/pdf' });
-}
+/* 03. Interface */
 
-const getElement = (id) => document.getElementById(id);
-const settingsForm = getElement('settings');
-const birthInput = getElement('birth');
-const paperSelect = getElement('paper');
-const statusMessage = getElement('status');
-getElement('download').disabled = false;
+const $ = id => document.getElementById(id);
 
-settingsForm.addEventListener('submit', (event) => {
+const form = $('settings');
+const birth = $('birth');
+const paper = $('paper');
+const status = $('status');
+const download = $('download');
+
+download.disabled = false;
+
+form.addEventListener('submit', async event => {
     event.preventDefault();
+
+    if (download.disabled) return;
+
+    download.disabled = true;
+
     try {
-        const timestamp = birthInput.valueAsNumber;
-        if (!birthInput.validity.valid || !Number.isFinite(timestamp)) {
-            throw new Error('Enter a valid date of birth.');
+        const format = paper.value;
+
+        if (format !== 'A4' && format !== 'A5') {
+            throw new Error('Unsupported paper format.');
         }
-        const now = new Date();
-        const today = getDayNumber(now.getFullYear(), now.getMonth() + 1, now.getDate());
-        const model = calculateCalendar(timestamp, today);
-        const url = URL.createObjectURL(createPdf(createLayout(model, paperSelect.value)));
-        const link = document.createElement('a');
-        link.href = url;
-        link.download = `bareaxiom-life-in-weeks-${paperSelect.value.toLowerCase()}.pdf`;
-        document.body.append(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 60000);
-        statusMessage.textContent = 'PDF generated. Print at 100% / Actual size.';
+
+        const model = calculateCalendar(birth.valueAsNumber);
+
+        status.textContent = 'Generating PDF...';
+
+        const pdf = await createPdf(model, format);
+
+        pdf.save(
+            `bareaxiom-life-in-weeks-${format.toLowerCase()}.pdf`
+        );
+
+        status.textContent =
+            'PDF generated. Print at 100% / Actual size.';
     } catch (error) {
-        statusMessage.textContent = error.message;
+        status.textContent = error instanceof Error
+            ? error.message
+            : 'PDF generation failed.';
+    } finally {
+        download.disabled = false;
     }
 });

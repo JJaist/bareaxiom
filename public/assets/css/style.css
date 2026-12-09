@@ -29,6 +29,9 @@
 
 :is(h1, h2) {
     margin: 0;
+}
+
+:is(h1, h2, input, select, button) {
     font: inherit;
 }
 
