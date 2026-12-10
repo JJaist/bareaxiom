@@ -1,4 +1,3 @@
-
 import { createDocument } from './pdf.js';
 
 const YEARS = 80;
@@ -10,11 +9,7 @@ const WEEK_MS = 604_800_000;
 
 function calculateCalendar(timestamp) {
     const now = new Date();
-    const today = Date.UTC(
-        now.getFullYear(),
-        now.getMonth(),
-        now.getDate()
-    );
+    const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
 
     const elapsed = today - timestamp;
 
@@ -29,7 +24,7 @@ function calculateCalendar(timestamp) {
         lived,
         complete,
         remaining: TOTAL - complete,
-        percent: complete / TOTAL * 100,
+        percent: (complete / TOTAL) * 100,
     };
 }
 
@@ -43,38 +38,29 @@ async function createPdf(model, paper) {
     const width = pdf.internal.pageSize.getWidth();
     const height = pdf.internal.pageSize.getHeight();
 
-    const text = (x, y, size, value, options) =>
-        pdf.setFontSize(size)
-            .text(value, x, y, options);
+    const text = (x, y, size, value, options) => pdf.setFontSize(size).text(value, x, y, options);
 
     // Header
 
     text(10, 17, 13, 'LIFE IN WEEKS');
     text(10, 23, 7.5, 'Make time visible.');
-    text(10, 29, 6,
-        `${YEARS}-year horizon / ${TOTAL} weeks / one circle = one week`
-    );
+    text(10, 29, 6, `${YEARS}-year horizon / ${TOTAL} weeks / one circle = one week`);
 
     // Geometry
 
     const gap = 0.8;
 
     const dx = (width - 27) / WEEKS;
-    const dy = (height - 74) /
-        (YEARS + Math.floor((YEARS - 1) / 10) * gap);
+    const dy = (height - 74) / (YEARS + Math.floor((YEARS - 1) / 10) * gap);
 
     const radius = Math.min(dx, dy) * 0.365;
     const step = paper === 'A5' ? 5 : 1;
 
-    const columns = Array.from(
-        { length: WEEKS },
-        (_, week) => 17 + (week + 0.5) * dx
-    );
+    const columns = Array.from({ length: WEEKS }, (_, week) => 17 + (week + 0.5) * dx);
 
     const rows = Array.from(
         { length: YEARS },
-        (_, year) => 36 + radius +
-            (year + Math.floor(year / 10) * gap) * dy
+        (_, year) => 36 + radius + (year + Math.floor(year / 10) * gap) * dy
     );
 
     // Age labels
@@ -106,25 +92,24 @@ async function createPdf(model, paper) {
     pdf.setLineWidth(0.15)
         .line(10, height - 32, width - 10, height - 32)
         .setFontSize(6.4)
-        .text([
-            `Weeks lived: ${model.lived}`,
-            `Weeks remaining: ${model.remaining}`,
-            `Time elapsed: ${model.percent.toFixed(1)}%`,
-        ], 10, height - 27, {
-            lineHeightFactor: 1.77,
-        });
+        .text(
+            [
+                `Weeks lived: ${model.lived}`,
+                `Weeks remaining: ${model.remaining}`,
+                `Time elapsed: ${model.percent.toFixed(1)}%`,
+            ],
+            10,
+            height - 27,
+            {
+                lineHeightFactor: 1.77,
+            }
+        );
 
     // Footer
 
     text(10, height - 7, 7, 'bareaxiom');
 
-    text(
-        width - 10,
-        height - 7,
-        5.5,
-        'A perspective, not a prediction.',
-        { align: 'right' }
-    );
+    text(width - 10, height - 7, 5.5, 'A perspective, not a prediction.', { align: 'right' });
 
     // Metadata
 
@@ -138,7 +123,7 @@ async function createPdf(model, paper) {
 
 /* 03. Interface */
 
-const $ = id => document.getElementById(id);
+const $ = (id) => document.getElementById(id);
 
 const form = $('settings');
 const birth = $('birth');
@@ -148,7 +133,7 @@ const download = $('download');
 
 download.disabled = false;
 
-form.addEventListener('submit', async event => {
+form.addEventListener('submit', async (event) => {
     event.preventDefault();
 
     if (download.disabled) return;
@@ -168,16 +153,11 @@ form.addEventListener('submit', async event => {
 
         const pdf = await createPdf(model, format);
 
-        pdf.save(
-            `bareaxiom-life-in-weeks-${format.toLowerCase()}.pdf`
-        );
+        pdf.save(`bareaxiom-life-in-weeks-${format.toLowerCase()}.pdf`);
 
-        status.textContent =
-            'PDF generated. Print at 100% / Actual size.';
+        status.textContent = 'PDF generated. Print at 100% / Actual size.';
     } catch (error) {
-        status.textContent = error instanceof Error
-            ? error.message
-            : 'PDF generation failed.';
+        status.textContent = error instanceof Error ? error.message : 'PDF generation failed.';
     } finally {
         download.disabled = false;
     }

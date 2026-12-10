@@ -1,7 +1,4 @@
-const FONT_URL = new URL(
-    '../fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.ttf',
-    import.meta.url
-);
+const FONT_URL = new URL('../fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.ttf', import.meta.url);
 
 let dependencies;
 
@@ -27,19 +24,18 @@ async function loadFont() {
 }
 
 function loadDependencies() {
-    return dependencies ??= Promise.all([
-        import('../vendor/jspdf.umd.min.js'),
-        loadFont(),
-    ]).then(([, font]) => {
-        if (!globalThis.jspdf?.jsPDF) {
-            throw new Error('Unable to load PDF generator.');
-        }
+    return (dependencies ??= Promise.all([import('../vendor/jspdf.umd.min.js'), loadFont()])
+        .then(([, font]) => {
+            if (!globalThis.jspdf?.jsPDF) {
+                throw new Error('Unable to load PDF generator.');
+            }
 
-        return { jsPDF: globalThis.jspdf.jsPDF, font };
-    }).catch(error => {
-        dependencies = undefined;
-        throw error;
-    });
+            return { jsPDF: globalThis.jspdf.jsPDF, font };
+        })
+        .catch((error) => {
+            dependencies = undefined;
+            throw error;
+        }));
 }
 
 /* 02. Document */

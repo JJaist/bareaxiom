@@ -1,75 +1,109 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Make time visible. Create your personal life in weeks calendar. Generated locally on your device.">
-    <meta name="theme-color" content="#F6F2E9">
-    <meta name="referrer" content="no-referrer">
-    <title>Life in Weeks — BareAxiom</title>
-    <link rel="stylesheet" href="../../assets/css/style.css">
-    <script type="module" src="../../assets/js/life-in-weeks.js"></script>
-</head>
-<body>
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta
+            name="description"
+            content="Create a personal life in weeks calendar. A printable 80-year perspective, generated locally on your device."
+        />
+        <meta name="theme-color" content="#F6F2E9" />
+        <meta name="referrer" content="no-referrer" />
 
-    <header>
-        <a href="../../">BareAxiom</a>
-        <small>Life in Weeks</small>
-    </header>
+        <title>Life in Weeks &mdash; BareAxiom</title>
 
-    <main id="main" class="life-tool" tabindex="-1">
-        <div>
-            <h1>Life in Weeks</h1>
-            <p>Make time visible.</p>
-            <p>One square. One week. An 80-year perspective on life — not a prediction.</p>
-        </div>
+        <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
+        <link rel="stylesheet" href="../../assets/css/style.css" />
 
-        <div class="workspace">
-            <section aria-labelledby="settings-title">
-                <h2 id="settings-title">Your calendar</h2>
+        <script type="module" src="../../assets/js/life-in-weeks.js"></script>
+    </head>
+
+    <body class="home-page">
+        <header class="home-header site-grid">
+            <a href="./">BareAxiom</a>
+
+            <p class="home-tagline">Не собирать внимание, а возвращать</p>
+        </header>
+
+        <main id="main" class="life-tool" tabindex="-1">
+            <section class="home-row site-grid">
+                <div>
+                    <h2 id="settings-title">Your calendar</h2>
+                    <h1>Life in Weeks</h1>
+                    <p>Make time visible.</p>
+                    <p>
+                        One circle. One week. An 80-year perspective on life &mdash; not a
+                        prediction.
+                    </p>
+                </div>
 
                 <form id="settings" autocomplete="off">
+                    <h2 id="sample-title">A closer look</h2>
                     <label for="birth">Date of birth</label>
-                    <input id="birth" type="date" required
-                           min="0001-01-01" max="9999-12-31"
-                           aria-describedby="date-note">
-                    <small id="date-note">Processed locally. Not saved by this tool.</small>
+                    <input
+                        id="birth"
+                        type="date"
+                        min="0001-01-01"
+                        aria-describedby="date-note"
+                        required
+                    />
 
-                    <label for="paper">Paper · portrait</label>
+                    <small id="date-note">
+                        Processed locally. Never uploaded or saved by this tool.
+                    </small>
+
+                    <label for="paper">Paper &middot; portrait</label>
                     <select id="paper">
-                        <option value="A4">A4 · 210 × 297 mm</option>
-                        <option value="A5">A5 · 148 × 210 mm</option>
+                        <option value="A4">A4 &middot; 210 &times; 297 mm</option>
+                        <option value="A5">A5 &middot; 148 &times; 210 mm</option>
                     </select>
 
                     <p id="status" role="status">Enter your date of birth.</p>
-                    <button id="download" type="submit" aria-labelledby="download-label"
-                            aria-describedby="download-description" disabled>
+
+                    <button
+                        id="download"
+                        type="submit"
+                        aria-labelledby="download-label"
+                        aria-describedby="download-description"
+                        disabled
+                    >
                         <span id="download-label">Download PDF</span>
                         <span id="download-description" class="download-description">
-                            Generate a print-ready calendar locally on your device.
+                            Generate a print-ready calendar locally.
                         </span>
                     </button>
                 </form>
 
-                <p><small>Generated locally. Calendar settings and PDF content are not uploaded.</small></p>
-
                 <noscript>
                     <p>Enable JavaScript to generate your PDF.</p>
                 </noscript>
-            </section>
 
-            <section aria-labelledby="sample-title">
-                <h2 id="sample-title">A closer look</h2>
+                <figure class="grid-span-3-right">
+                    <svg viewBox="0 0 360 270" role="img" aria-labelledby="sample-description">
+                        <title id="sample-description">
+                            Calendar fragment showing lived and remaining weeks.
+                        </title>
 
-                <figure>
-                    <svg viewBox="0 0 360 270" role="img"
-                         aria-labelledby="sample-description">
-                        <title id="sample-description">Calendar fragment showing completed and remaining weeks, with gaps between decades.</title>
+                        <defs>
+                            <pattern
+                                id="week-lived"
+                                width="20"
+                                height="24"
+                                patternUnits="userSpaceOnUse"
+                            >
+                                <circle cx="8" cy="8" r="6.5" fill="var(--accent)" />
+                            </pattern>
 
+                            <pattern id="week-remaining" href="#week-lived">
+                                <circle cx="8" cy="8" r="6.5" fill="none" stroke="var(--line)" />
+                            </pattern>
+                        </defs>
 
-                        <g fill="var(--fg)" font-family="Courier, monospace" font-size="11">
+                        <g fill="currentColor" font-size="11">
                             <text x="28" y="34" font-size="17">LIFE IN WEEKS</text>
                             <text x="28" y="55">Make time visible.</text>
                             <text x="28" y="100">28</text>
@@ -77,83 +111,28 @@
                             <text x="28" y="166">30</text>
                             <text x="28" y="190">31</text>
                             <text x="28" y="214">32</text>
-                            <text x="28" y="246">bareaxiom.</text>
+                            <text x="28" y="246">bareaxiom</text>
                         </g>
 
-                        <g aria-hidden="true">
-                            <g transform="translate(64 88)">
-                                <rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="21.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="41.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="61.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="81.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="101.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="121.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="141.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="161.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="181.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="201.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="221.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="1.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="21.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="41.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="61.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="81.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="101.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="121.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="141.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="161.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="181.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="201.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="221.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                            </g>
-                            <g transform="translate(64 154)">
-                                <rect x="1.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="21.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="41.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="61.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--accent)" stroke-width="1"/>
-                                <rect x="81.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="101.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="121.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="141.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="161.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="181.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="201.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="221.5" y="1.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="1.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="21.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="41.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="61.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="81.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="101.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="121.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="141.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="161.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="181.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="201.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="221.5" y="25.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="1.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="21.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="41.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="61.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="81.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="101.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="121.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="141.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="161.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="181.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="201.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                                <rect x="221.5" y="49.5" width="13" height="13" rx="2" fill="none" stroke="var(--line)" stroke-width="1"/>
-                            </g>
+                        <rect
+                            transform="translate(64 88)"
+                            width="240"
+                            height="48"
+                            fill="url(#week-lived)"
+                        />
+
+                        <g transform="translate(64 154)">
+                            <rect width="80" height="24" fill="url(#week-lived)" />
+                            <rect x="80" width="160" height="24" fill="url(#week-remaining)" />
+                            <rect y="24" width="240" height="48" fill="url(#week-remaining)" />
                         </g>
                     </svg>
 
                     <figcaption>
-                        <small>Illustrative detail. One-page vector PDF. Print at 100% scale.</small>
+                        <small>One-page vector PDF. Print at 100% scale.</small>
                     </figcaption>
                 </figure>
             </section>
-        </div>
-    </main>
-</body>
+        </main>
+    </body>
 </html>
