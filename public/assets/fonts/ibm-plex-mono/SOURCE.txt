@@ -3,6 +3,7 @@ Package: @ibm/plex-mono 2.5.0
 Source repository: https://github.com/IBM/plex
 Commit: ba3013d72a8419a22c758cc51c44e04ac7ea565b
 Font: https://raw.githubusercontent.com/IBM/plex/ba3013d72a8419a22c758cc51c44e04ac7ea565b/packages/plex-mono/fonts/complete/woff2/IBMPlexMono-Regular.woff2
+PDF font: https://raw.githubusercontent.com/IBM/plex/ba3013d72a8419a22c758cc51c44e04ac7ea565b/packages/plex-mono/fonts/complete/ttf/IBMPlexMono-Regular.ttf
 License: https://raw.githubusercontent.com/IBM/plex/ba3013d72a8419a22c758cc51c44e04ac7ea565b/LICENSE.txt
 SHA-256: ba204497f16b6d334cee9d1e963a831b73e3a56e1d6300a8489d18df7214b350
 

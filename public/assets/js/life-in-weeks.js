@@ -1,4 +1,6 @@
 
+import { createDocument } from './pdf.js';
+
 const YEARS = 80;
 const WEEKS = 52;
 const TOTAL = YEARS * WEEKS;
@@ -34,45 +36,9 @@ function calculateCalendar(timestamp) {
 /* 02. PDF */
 
 async function createPdf(model, paper) {
-    // Load dependencies
+    const pdf = await createDocument(paper);
 
-    const [, fontResponse] = await Promise.all([
-        import('../vendor/jspdf.umd.min.js'),
-        fetch(new URL(
-            '../fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.ttf',
-            import.meta.url
-        )),
-    ]);
-
-    if (!fontResponse.ok) {
-        throw new Error('Unable to load PDF font.');
-    }
-
-    const fontBlob = await fontResponse.blob();
-
-    const font = await new Promise((resolve, reject) => {
-        const reader = new FileReader();
-
-        reader.onload = () => resolve(reader.result.split(',')[1]);
-        reader.onerror = () => reject(reader.error);
-
-        reader.readAsDataURL(fontBlob);
-    });
-
-    // Document
-
-    const pdf = new globalThis.jspdf.jsPDF({
-        format: paper.toLowerCase(),
-        compress: true,
-        putOnlyUsedFonts: true,
-        floatPrecision: 3,
-    });
-
-    pdf.addFileToVFS('IBMPlexMono.ttf', font);
-    pdf.addFont('IBMPlexMono.ttf', 'IBMPlexMono', 'normal');
-
-    pdf.setFont('IBMPlexMono', 'normal')
-        .setLineWidth(0.08);
+    pdf.setLineWidth(0.08);
 
     const width = pdf.internal.pageSize.getWidth();
     const height = pdf.internal.pageSize.getHeight();
@@ -165,11 +131,7 @@ async function createPdf(model, paper) {
     pdf.setProperties({
         title: 'Life in Weeks',
         subject: 'Personal lifetime calendar',
-        author: 'BareAxiom',
-        creator: 'BareAxiom',
     });
-
-    pdf.setLanguage('en-US');
 
     return pdf;
 }
