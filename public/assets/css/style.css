@@ -231,6 +231,18 @@ select {
     cursor: pointer;
 }
 
+.header-social {
+    grid-column: -2 / -1;
+    justify-self: end;
+    margin-inline-end: 0;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
 /* 06. Responsive */
 
 @media (max-width: 900px) {
