@@ -189,6 +189,14 @@ label {
     block-size: 0;
 }
 
+
+.candle {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+}
+
 .tool-title {
     grid-column: 2 / -2;
     padding-bottom: 8px;

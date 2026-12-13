@@ -23,19 +23,26 @@
             crossorigin
         />
         <link rel="stylesheet" href="assets/css/style.css" />
+        <script type="module" src="assets/js/candle.js"></script>
     </head>
-    <body>
-        <a class="skip-link" href="#main">Skip to content</a>
-
-        <header>
-            <a href="./">bareaxiom.</a>
-            <small>404</small>
-        </header>
-
+    <body class="home-page">
         <main id="main" tabindex="-1">
-            <h1>Nothing here.</h1>
-            <p>Page not found.</p>
-            <a href="./">[ back home ]</a>
+            <section class="home-row description" aria-labelledby="error-title">
+                <div>
+                    <p>404 / Page not found</p>
+                    <h1 id="error-title">At any moment, something can go wrong.</h1>
+                    <p>The page you’re looking for isn’t here.</p>
+                </div>
+                <figure>
+                    <canvas
+                        id="candle"
+                        class="candle"
+                        role="img"
+                        aria-label="A flickering candle"
+                    ></canvas>
+                </figure>
+                <a href="./">Back home &rarr;</a>
+            </section>
         </main>
     </body>
 </html>
