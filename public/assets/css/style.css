@@ -185,9 +185,14 @@ label {
     text-align: center;
 }
 
+.tool-heading {
+    block-size: 0;
+}
+
 .tool-title {
     grid-column: 2 / -2;
-    padding-block: 16px;
+    padding-bottom: 8px;
+    transform: translateY(-100%);
 
     font-size: clamp(18px, 3vw, 20px);
     line-height: 1.2;
