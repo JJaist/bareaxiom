@@ -99,7 +99,7 @@ a {
 
   transition: background-color var(--motion);
 
-  &:not(:disabled):is(:hover, :focus-visible) {
+  &:not(:disabled):is(:hover, :focus-visible, [aria-current]) {
     background-color: var(--hover-bg);
   }
 
@@ -118,33 +118,6 @@ a {
     font-size: 0.75rem;
     line-height: 1.4;
   }
-}
-
-/* .tool-card {
-    aspect-ratio: 2 / 1.618;
-    align-content: space-between;
-}
-
-.tool-card-description .weeks-preview {
-    display: block;
-    inline-size: min(100%, 140px);
-    block-size: auto;
-    justify-self: center;
-} */
-
-.tool-card {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  aspect-ratio: 2 / 1.618;
-  align-items: center;
-}
-
-.tool-card .tool-preview {
-  display: block;
-  inline-size: min(100%, 140px);
-  block-size: auto;
-  justify-self: center;
-  text-align: center;
 }
 
 /* 03. Layout */
@@ -206,8 +179,13 @@ a {
   padding-block: 11px var(--section-gap);
 }
 
-.home-info article:first-child {
+.home-info article:first-of-type {
   grid-column: -4;
+}
+
+.tools-links {
+  display: grid;
+  justify-items: start;
 }
 
 /* 05. Life in Weeks */
@@ -226,26 +204,11 @@ label {
   text-align: center;
 }
 
-.tool-heading {
-  block-size: 0;
-}
-
 .candle {
   display: block;
   max-width: 100%;
   height: auto;
   margin-inline: auto;
-}
-
-.tool-title {
-  grid-column: 2 / -2;
-  padding-bottom: 8px;
-  transform: translateY(-100%);
-
-  font-size: clamp(18px, 3vw, 20px);
-  line-height: 1.2;
-  text-align: center;
-  font-weight: 400;
 }
 
 :is(input[type="date"], select) {
@@ -303,8 +266,7 @@ select {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .grid-span-2,
-  .grid-span-3-right,
-  .tool-title {
+  .grid-span-3-right {
     grid-column: 1 / -1;
   }
 }
@@ -315,7 +277,7 @@ select {
   }
 
   .home-tagline,
-  .home-info article:first-child {
+  .home-info article:first-of-type {
     grid-column: auto;
   }
 

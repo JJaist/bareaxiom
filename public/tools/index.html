@@ -1,113 +1,20 @@
 <!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'none';
-                   script-src 'self';
-                   style-src 'self';
-                   font-src 'self';
-                   img-src 'self';
-                   base-uri 'none';
-                   form-action 'none'"
-    />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <meta name="description" content="Simple tools. Less noise. More life." />
-    <title>BA — Less, but better</title>
-    <link rel="icon" href="../assets/icons/logo.svg" type="image/svg+xml" />
-    <link
-      rel="preload"
-      href="assets/fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link rel="stylesheet" href="../assets/css/style.css" />
-  </head>
+<html lang="en">
+  <!--
+  {
+    "title": "Simple Tools",
+    "description": "Simple digital tools for a quieter, more intentional life."
+  }
+  -->
+
+  <!-- include:head -->
 
   <body class="home-page">
-    <header class="home-header site-grid">
-      <a href="../../" class="brand"> BareAxiom </a>
-      <p class="home-tagline">Restore attention, not consume it</p>
-
-      <a
-        class="header-social"
-        href="https://www.instagram.com/immune90/"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <img
-          src="../assets/icons/instagram.svg"
-          width="20"
-          height="20"
-          alt="Instagram"
-        />
-      </a>
-    </header>
+    <!-- include:header -->
 
     <main id="main">
-      <section class="home-info site-grid" aria-label="Information">
-        <a href="../../" class="brand"> Simple Tools </a>
+      <!-- include:SimpleTools -->
 
-        <article>
-          <a class="button tool-card" href="life-in-weeks/">
-            <h2>Life in Weeks</h2>
-
-            <svg class="tool-preview" viewBox="0 0 80 40" aria-hidden="true">
-              <defs>
-                <pattern
-                  id="week-lived"
-                  width="20"
-                  height="20"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle cx="10" cy="10" r="4" fill="var(--accent)" />
-                </pattern>
-
-                <pattern
-                  id="week-remaining"
-                  width="20"
-                  height="20"
-                  patternUnits="userSpaceOnUse"
-                >
-                  <circle
-                    cx="10"
-                    cy="10"
-                    r="4"
-                    fill="none"
-                    stroke="var(--line)"
-                  />
-                </pattern>
-              </defs>
-
-              <path d="M0 0H60V20H0Z" fill="url(#week-lived)" />
-              <path d="M60 0H80V40H0V20H60Z" fill="url(#week-remaining)" />
-            </svg>
-
-            <small>Make time visible</small>
-          </a>
-        </article>
-        <article>
-          <a class="button tool-card" href="habit-tracker/">
-            <h2>Habit Tracker</h2>
-
-            <div class="tool-preview">In progress</div>
-
-            <small>Small steps. Lasting change.</small>
-          </a>
-        </article>
-        <article>
-          <a class="button tool-card" href="habit-tracker/">
-            <h2>Life Challenges</h2>
-
-            <div class="tool-preview">In progress</div>
-
-            <small>Live deliberately</small>
-          </a>
-        </article>
-      </section>
       <section class="home-row site-grid">
         <h2>About</h2>
       </section>

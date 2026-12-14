@@ -31,6 +31,9 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
+      - name: Build BareAxiom
+        run: python3 build.py
+
       - name: Apply GitHub Pages base path
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -41,7 +44,8 @@ jobs:
           from pathlib import Path
 
           base_path = os.environ["PAGES_BASE_PATH"].rstrip("/")
-          for page in Path("public").rglob("*.html"):
+
+          for page in Path("dist").rglob("*.html"):
               html = page.read_text(encoding="utf-8")
               html = re.sub(
                   r'''\b(href|src)=(['"])/(?!/)''',
@@ -55,7 +59,7 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ./public
+          path: ./dist
 
       - name: Deploy
         id: deployment

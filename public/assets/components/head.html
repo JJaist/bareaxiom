@@ -1,0 +1,36 @@
+<head>
+  <meta charset="utf-8" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none';
+             script-src 'self';
+             style-src 'self';
+             font-src 'self';
+             img-src 'self';
+             connect-src 'self';
+             object-src 'none';
+             base-uri 'none';
+             form-action 'none'"
+  />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="theme-color" content="#F6F2E9" />
+  <meta name="description" content="{{description}}" />
+
+  <title>{{title}} — BareAxiom</title>
+
+  <link rel="icon" href="{{root}}assets/icons/logo.svg" type="image/svg+xml" />
+
+  <link
+    rel="preload"
+    href="{{root}}assets/fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2"
+    as="font"
+    type="font/woff2"
+    crossorigin
+  />
+
+  <link rel="stylesheet" href="{{root}}assets/css/style.css" />
+
+  {{scripts}}
+</head>
