@@ -1,116 +1,202 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta
-            http-equiv="Content-Security-Policy"
-            content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Create a personal life in weeks calendar. A printable 80-year perspective, generated locally on your device."
+    />
+    <meta name="theme-color" content="#F6F2E9" />
+    <meta name="referrer" content="no-referrer" />
+
+    <title>Life in Weeks &mdash; BareAxiom</title>
+
+    <link
+      rel="icon"
+      href="../../assets/images/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link rel="stylesheet" href="../../assets/css/style.css" />
+    <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml" />
+
+    <script type="module" src="../../assets/js/life-in-weeks.js"></script>
+  </head>
+
+  <body class="home-page">
+    <header class="home-header site-grid">
+      <a href="../../">BareAxiom</a>
+      <p class="home-tagline">Restore attention, not consume it</p>
+      <a
+        class="header-social"
+        href="https://www.instagram.com/immune90/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <img
+          src="../../assets/icons/instagram.svg"
+          width="20"
+          height="20"
+          alt="Instagram"
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta
-            name="description"
-            content="Create a personal life in weeks calendar. A printable 80-year perspective, generated locally on your device."
-        />
-        <meta name="theme-color" content="#F6F2E9" />
-        <meta name="referrer" content="no-referrer" />
+      </a>
+    </header>
 
-        <title>Life in Weeks &mdash; BareAxiom</title>
+    <main id="main" tabindex="-1">
+      <section class="home-info site-grid" aria-label="Information">
+        <a href="../../" class="brand"> Simple Tools </a>
 
-        <link rel="icon" href="../../assets/images/favicon.svg" type="image/svg+xml" />
-        <link rel="stylesheet" href="../../assets/css/style.css" />
-        <link rel="icon" href="/assets/icons/logo.svg" type="image/svg+xml" />
+        <article>
+          <a class="button tool-card" href="life-in-weeks/">
+            <h2>Life in Weeks</h2>
 
-        <script type="module" src="../../assets/js/life-in-weeks.js"></script>
-    </head>
+            <svg class="tool-preview" viewBox="0 0 80 40" aria-hidden="true">
+              <defs>
+                <pattern
+                  id="week-lived"
+                  width="20"
+                  height="20"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle cx="10" cy="10" r="4" fill="var(--accent)" />
+                </pattern>
 
-    <body class="home-page">
-        <header class="home-header site-grid">
-            <a href="../../">BareAxiom</a>
-            <p class="home-tagline">Restore attention, not consume it</p>
-                        <a   class="header-social"
-            href="https://www.instagram.com/immune90/"
-                target="_blank" rel="noopener noreferrer">
+                <pattern
+                  id="week-remaining"
+                  width="20"
+                  height="20"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <circle
+                    cx="10"
+                    cy="10"
+                    r="4"
+                    fill="none"
+                    stroke="var(--line)"
+                  />
+                </pattern>
+              </defs>
 
-                <img 
-                src="../../assets/icons/instagram.svg"
-                width="20" height="20" alt="Instagram">
-            </a>
-        </header>
+              <path d="M0 0H60V20H0Z" fill="url(#week-lived)" />
+              <path d="M60 0H80V40H0V20H60Z" fill="url(#week-remaining)" />
+            </svg>
 
-        <main id="main" tabindex="-1">
-            <div class="site-grid tool-heading">
-                <h1 class="tool-title">The passage of time</h1>
-            </div>
-            <section class="home-row site-grid">
-                <div class="grid-span-2">
-                    <p>Make time visible.</p>
-                    <p class="text-justify">
-                        Time passes quietly. This calendar makes it visible, one week at a time. 
-                        Each circle represents a week, and together they form an 80-year perspective on life.
-                        It is not about counting the time that remains, but about appreciating the time we have.
-                    </p>
+            <small>Make time visible</small>
+          </a>
+        </article>
+        <article>
+          <a class="button tool-card" href="habit-tracker/">
+            <h2>Habit Tracker</h2>
 
-                    <form id="settings" autocomplete="off">
-                        <label for="birth">01 / Date of birth</label>
-                        <input id="birth" type="date" min="0001-01-01" required />
+            <div class="tool-preview">In progress</div>
 
-                        <label for="paper">02 / Paper size</label>
-                        <select id="paper">
-                            <option value="A4">A4 — 210 × 297 mm</option>
-                            <option value="A5">A5 — 148 × 210 mm</option>
-                        </select>
-                        <button id="download" class="button" type="submit" disabled>
-                            <span>03 / Download PDF</span>
-                            <small>A quiet reminder of time.</small>
-                        </button>
-                    </form>
-                    <small>
-                        <p>
-                            Not a prediction of how much time remains,
-                            but a reminder to be present in the time you have.
-                        </p>
-                    </small>
-                </div>
+            <small>Small steps. Lasting change.</small>
+          </a>
+        </article>
+        <article>
+          <a class="button tool-card" href="habit-tracker/">
+            <h2>Life Challenges</h2>
 
-                <figure class="grid-span-3-right">
-                    <svg viewBox="0 0 280 140" role="img"
-                        aria-label="Calendar fragment showing lived and remaining weeks">
+            <div class="tool-preview">In progress</div>
 
-                        <defs>
-                            <pattern id="week-lived" width="20" height="24" patternUnits="userSpaceOnUse">
-                                <circle cx="10" cy="12" r="5" fill="var(--accent)" />
-                            </pattern>
+            <small>Live deliberately</small>
+          </a>
+        </article>
+      </section>
 
-                            <pattern id="week-remaining" href="#week-lived">
-                                <circle cx="10" cy="12" r="5" fill="none" stroke="var(--line)" />
-                            </pattern>
-                        </defs>
+      <section class="home-row site-grid">
+        <div class="grid-span-2">
+          <p>Make time visible.</p>
+          <p class="text-justify">
+            Time passes quietly. This calendar makes it visible, one week at a
+            time. Each circle represents a week, and together they form an
+            80-year perspective on life. It is not about counting the time that
+            remains, but about appreciating the time we have.
+          </p>
 
-                        <g fill="currentColor" font-size="10" dominant-baseline="middle">
-                            <text x="0" y="12">28</text>
-                            <text x="0" y="36">29</text>
-                            <text x="0" y="60">30</text>
-                            <text x="0" y="84">31</text>
-                            <text x="0" y="108">32</text>
-                        </g>
-                        <g transform="translate(30 0)">
-                            <rect width="240" height="48" fill="url(#week-lived)" />
-                            <g transform="translate(0 48)" fill="url(#week-remaining)">
-                                <rect width="80" height="24" fill="url(#week-lived)" />
-                                <rect x="80" width="160" height="24" />
-                                <rect y="24" width="240" height="48" />
-                            </g>
-                        </g>
-                    </svg>
-                    <p class="description"> Your time. Your data. Yours alone.</p>
-                    <p id="status" role="status" class="description"> Create your calendar enter your date of birth and choose a paper size</p>
-                </figure>
+          <form id="settings" autocomplete="off">
+            <label for="birth">01 / Date of birth</label>
+            <input id="birth" type="date" min="0001-01-01" required />
 
-                <noscript>
-                    <p>Enable JavaScript to generate your PDF.</p>
-                </noscript>
+            <label for="paper">02 / Paper size</label>
+            <select id="paper">
+              <option value="A4">A4 — 210 × 297 mm</option>
+              <option value="A5">A5 — 148 × 210 mm</option>
+            </select>
+            <button id="download" class="button" type="submit" disabled>
+              <span>03 / Download PDF</span>
+              <small>A quiet reminder of time.</small>
+            </button>
+          </form>
+          <small>
+            <p>
+              Not a prediction of how much time remains, but a reminder to be
+              present in the time you have.
+            </p>
+          </small>
+        </div>
 
-            </section>
-        </main>
-    </body>
+        <figure class="grid-span-3-right ">
+          <svg
+            viewBox="0 0 280 140"
+            role="img"
+            aria-label="Calendar fragment showing lived and remaining weeks"
+          >
+            <defs>
+              <pattern
+                id="week-lived"
+                width="20"
+                height="24"
+                patternUnits="userSpaceOnUse"
+              >
+                <circle cx="10" cy="12" r="5" fill="var(--accent)" />
+              </pattern>
+
+              <pattern id="week-remaining" href="#week-lived">
+                <circle
+                  cx="10"
+                  cy="12"
+                  r="5"
+                  fill="none"
+                  stroke="var(--line)"
+                />
+              </pattern>
+            </defs>
+
+            <g fill="currentColor" font-size="10" dominant-baseline="middle">
+              <text x="0" y="12">28</text>
+              <text x="0" y="36">29</text>
+              <text x="0" y="60">30</text>
+              <text x="0" y="84">31</text>
+              <text x="0" y="108">32</text>
+            </g>
+            <g transform="translate(30 0)">
+              <rect width="240" height="48" fill="url(#week-lived)" />
+              <g transform="translate(0 48)" fill="url(#week-remaining)">
+                <rect width="80" height="24" fill="url(#week-lived)" />
+                <rect x="80" width="160" height="24" />
+                <rect y="24" width="240" height="48" />
+              </g>
+            </g>
+          </svg>
+          <p class="description">Your time. Your data. Yours alone.</p>
+          <p id="status" role="status" class="description">
+            Create your calendar enter your date of birth and choose a paper
+            size
+          </p>
+        </figure>
+
+        <noscript>
+          <p>Enable JavaScript to generate your PDF.</p>
+        </noscript>
+      </section>
+      <section class="home-row site-grid">
+        <h2>About</h2>
+      </section>
+    </main>
+  </body>
 </html>

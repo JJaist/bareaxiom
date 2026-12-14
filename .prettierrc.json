@@ -1,14 +1,1 @@
-{
-    "tabWidth": 4,
-    "useTabs": false,
-    "semi": true,
-    "singleQuote": true,
-    "trailingComma": "all",
-    "printWidth": 100,
-    "arrowParens": "avoid",
-    "bracketSpacing": true,
-    "bracketSameLine": false,
-    "htmlWhitespaceSensitivity": "css",
-    "singleAttributePerLine": false,
-    "endOfLine": "lf"
-}
+{}
