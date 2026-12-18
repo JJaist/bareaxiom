@@ -1,35 +1,22 @@
-<!doctype html>
-<html lang="en">
-  <!--
-  {
-    "title": "Less, but better",
-    "description": "Simple tools. Less noise. More life."
-  }
-  -->
-
-  <!-- include:head -->
-
-  <body class="home-page">
-    <!-- include:header -->
-
+{{ define "main" }}
     <main id="main">
       <section class="home-info site-grid" aria-label="Information">
         <article>
-          <a class="button" href="{{root}}tools/">
+          <a class="button" href="{{ "tools/" | relURL }}">
             <h2>Tools</h2>
             <small>Simplicity by design</small>
           </a>
         </article>
 
         <article>
-          <a class="button" href="{{root}}ideas/">
+          <a class="button" href="{{ "ideas/" | relURL }}">
             <h2>Ideas</h2>
             <small>Thoughts on what matters</small>
           </a>
         </article>
 
         <article>
-          <a class="button" href="{{root}}things/">
+          <a class="button" href="{{ "things/" | relURL }}">
             <h2>Things</h2>
             <small>Only what is necessary</small>
           </a>
@@ -40,5 +27,4 @@
         <h2>About</h2>
       </section>
     </main>
-  </body>
-</html>
+{{ end }}

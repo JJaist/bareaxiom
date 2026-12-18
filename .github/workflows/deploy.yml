@@ -31,29 +31,19 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build BareAxiom
-        run: python3 build.py
-
-      - name: Apply GitHub Pages base path
+      - name: Install Hugo
         env:
-          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          HUGO_VERSION: 0.172.3
         run: |
-          python3 - <<'PY'
-          import os
-          import re
-          from pathlib import Path
+          curl -fsSL "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" -o "${RUNNER_TEMP}/hugo.tar.gz"
+          tar -xzf "${RUNNER_TEMP}/hugo.tar.gz" -C "${RUNNER_TEMP}" hugo
+          echo "${RUNNER_TEMP}" >> "${GITHUB_PATH}"
 
-          base_path = os.environ["PAGES_BASE_PATH"].rstrip("/")
-
-          for page in Path("dist").rglob("*.html"):
-              html = page.read_text(encoding="utf-8")
-              html = re.sub(
-                  r'''\b(href|src)=(['"])/(?!/)''',
-                  lambda match: f"{match[1]}={match[2]}{base_path}/",
-                  html,
-              )
-              page.write_text(html, encoding="utf-8")
-          PY
+      - name: Build BareAxiom
+        run: |
+          hugo version
+          hugo --baseURL "${{ steps.pages.outputs.base_url }}/" --minify
+          test -s dist/index.html
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v4

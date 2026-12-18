@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="{{ site.Language.Lang }}">
+  {{ partial "head.html" . }}
+  <body class="home-page">
+    {{ if ne .Kind "404" }}{{ partial "header.html" . }}{{ end }}
+    {{ block "main" . }}{{ end }}
+  </body>
+</html>

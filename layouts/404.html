@@ -1,0 +1,20 @@
+{{ define "main" }}
+    <main id="main" tabindex="-1">
+      <section class="home-row description" aria-labelledby="error-title">
+        <div>
+          <p>404 / Page not found</p>
+          <h1 id="error-title">At any moment, something can go wrong.</h1>
+          <p>The page you’re looking for isn’t here.</p>
+        </div>
+        <figure>
+          <canvas
+            id="candle"
+            class="candle"
+            role="img"
+            aria-label="A flickering candle"
+          ></canvas>
+        </figure>
+        <a href="{{ site.Home.RelPermalink }}">Back home &rarr;</a>
+      </section>
+    </main>
+{{ end }}

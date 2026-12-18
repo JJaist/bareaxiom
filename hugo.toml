@@ -1,0 +1,13 @@
+baseURL = "https://jjaist.github.io/bareaxiom/"
+locale = "en"
+title = "BareAxiom"
+publishDir = "dist"
+
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+  description = "Simple tools. Less noise. More life."
+
+[build.cleanDestinationDir]
+  enable = true

@@ -1,5 +1,5 @@
         <div class="tools-links">
-          <a href="{{root}}tools/" class="brand button" data-section="tools/"> Tools </a>
-          <a href="{{root}}ideas/" class="brand button" data-section="ideas/"> Ideas </a>
-          <a href="{{root}}things/" class="brand button" data-section="things/"> Things </a>
+          <a href="{{ "tools/" | relURL }}" class="brand button"{{ if eq .Section "tools" }} aria-current="{{ if eq .Kind "section" }}page{{ else }}location{{ end }}"{{ end }}> Tools </a>
+          <a href="{{ "ideas/" | relURL }}" class="brand button"{{ if eq .Section "ideas" }} aria-current="page"{{ end }}> Ideas </a>
+          <a href="{{ "things/" | relURL }}" class="brand button"{{ if eq .Section "things" }} aria-current="page"{{ end }}> Things </a>
         </div>

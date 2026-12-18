@@ -1,5 +1,6 @@
 <article>
-          <a class="button " href="{{root}}tools/life-in-weeks/" data-page="tools/life-in-weeks/">
+          {{ $target := site.GetPage "/tools/life-in-weeks" }}
+          <a class="button" href="{{ $target.RelPermalink }}"{{ if eq .RelPermalink $target.RelPermalink }} aria-current="page"{{ end }}>
             <h2>Life in Weeks</h2>
 
 <!-- <svg class="tool-preview" viewBox="0 0 36 18" aria-hidden="true">

@@ -28,4 +28,5 @@ node_modules/
 pnpm-debug.log*
 dist/
 __pycache__/
+.hugo_build.lock
 

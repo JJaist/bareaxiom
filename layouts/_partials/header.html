@@ -1,5 +1,5 @@
     <header class="home-header site-grid">
-      <a href="{{root}}" class="brand"> BareAxiom </a>
+      <a href="{{ site.Home.RelPermalink }}" class="brand"> BareAxiom </a>
       <p class="home-tagline">Restore attention, not consume it</p>
 
       <a
@@ -9,7 +9,7 @@
         rel="noopener noreferrer"
       >
         <img
-          src="{{root}}assets/icons/instagram.svg"
+          src="{{ "assets/icons/instagram.svg" | relURL }}"
           width="20"
           height="20"
           alt="Instagram"

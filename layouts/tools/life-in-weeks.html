@@ -1,20 +1,6 @@
-<!doctype html>
-<html lang="en">
-  <!--
-  {
-    "title": "Life in Weeks",
-    "description": "Create a personal life in weeks calendar. A printable 80-year perspective, generated locally on your device.",
-    "scripts": ["life-in-weeks.js"]
-  }
-  -->
-
-  <!-- include:head -->
-
-  <body class="home-page">
-    <!-- include:header -->
-
+{{ define "main" }}
     <main id="main" tabindex="-1">
-      <!-- include:SimpleTools -->
+      {{ partial "SimpleTools.html" . }}
 
       <section class="home-row site-grid">
         <div class="grid-span-2">
@@ -136,5 +122,4 @@
         <h2>About</h2>
       </section>
     </main>
-  </body>
-</html>
+{{ end }}

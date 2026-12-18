@@ -15,22 +15,28 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="referrer" content="no-referrer" />
+  {{ if eq .Kind "404" }}<meta name="robots" content="noindex" />{{ end }}
   <meta name="theme-color" content="#F6F2E9" />
-  <meta name="description" content="{{description}}" />
+  <meta name="description" content="{{ .Description | default site.Params.description }}" />
 
-  <title>{{title}} — BareAxiom</title>
+  <title>{{ if eq .Kind "404" }}404{{ else }}{{ .Title }}{{ end }} — BareAxiom</title>
 
-  <link rel="icon" href="{{root}}assets/icons/logo.svg" type="image/svg+xml" />
+  <link rel="icon" href="{{ "assets/icons/logo.svg" | relURL }}" type="image/svg+xml" />
 
   <link
     rel="preload"
-    href="{{root}}assets/fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2"
+    href="{{ "assets/fonts/ibm-plex-mono/ibm-plex-mono-regular-2.5.0.woff2" | relURL }}"
     as="font"
     type="font/woff2"
     crossorigin
   />
 
-  <link rel="stylesheet" href="{{root}}assets/css/style.css" />
+  <link rel="stylesheet" href="{{ "assets/css/style.css" | relURL }}" />
 
-  {{scripts}}
+  {{ with .Params.script }}
+    <script type="module" src="{{ printf "assets/js/%s" . | relURL }}"></script>
+  {{ end }}
+  {{ if eq .Kind "404" }}
+    <script type="module" src="{{ "assets/js/candle.js" | relURL }}"></script>
+  {{ end }}
 </head>
