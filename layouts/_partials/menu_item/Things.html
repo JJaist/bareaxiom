@@ -1,0 +1,12 @@
+<article>
+  <a
+    class="button"
+    href="{{ "things/" | relURL }}"
+    {{ if eq .Section "things" }}
+      aria-current="{{ if eq .Kind "section" }}page{{ else }}location{{ end }}"
+    {{ end }}
+  >
+    <h2>Things</h2>
+    <small>Only what is necessary</small>
+  </a>
+</article>
