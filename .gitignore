@@ -7,6 +7,8 @@ Desktop.ini
 .vscode/
 .idea/
 *.swp
+*.swo
+*~
 
 # Local environment
 .env
@@ -26,7 +28,17 @@ node_modules/
 
 .pnpm-store/
 pnpm-debug.log*
-dist/
+
+# Hugo: generated site, resource cache, and build metadata
+/dist/
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/hugo_stats.json
+/assets/jsconfig.json
+
+# Local caches
+/.cache/
 __pycache__/
-.hugo_build.lock
+*.py[cod]
 
